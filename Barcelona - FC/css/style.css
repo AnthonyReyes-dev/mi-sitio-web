@@ -1,0 +1,373 @@
+/* VARIABLES Y ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #004B87;
+    --grana: #B20E35;
+    --blanco: #FFFFFF;
+    --gris: #f5f5f5;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* HEADER Y NAVEGACIÓN (Flexbox) */
+header {
+    background-color: var(--azul);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo h1 {
+    color: var(--blanco);
+    font-size: 28px;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--grana);
+}
+
+/* SECCIÓN HERO */
+.hero {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--blanco);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-text h2 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 24px;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.contenido {
+    background-color: var(--gris);
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.contenido article {
+    background-color: var(--blanco);
+    padding: 20px;
+    border-left: 5px solid var(--grana);
+    margin-bottom: 20px;
+}
+
+.contenido h3 {
+    color: var(--azul);
+    margin-bottom: 15px;
+}
+
+.contenido p {
+    margin: 10px 0;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--azul);
+    color: var(--blanco);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* MEDIA QUERIES - RESPONSIVE */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero {
+        height: 250px;
+    }
+
+    .hero-text h2 {
+        font-size: 32px;
+    }
+
+    .hero-text p {
+        font-size: 18px;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .hero {
+        height: 200px;
+    }
+
+    .hero-text h2 {
+        font-size: 24px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .contenido article {
+        padding: 15px;
+    }
+}
+
+/* ===== GALERÍA CON CSS GRID ===== */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.galeria-item {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.galeria-item:hover {
+    transform: scale(1.05);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.galeria-item figcaption {
+    background-color: #004687;
+    color: #FFC52F;
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ===== HISTORIA ===== */
+.historia {
+    background: white;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-left: 5px solid #FFC52F;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.historia h3 {
+    color: #004687;
+    margin-bottom: 1rem;
+}
+
+.logros {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.logros li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #333;
+}
+
+.logros li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #FFC52F;
+    font-weight: bold;
+}
+
+/* ===== CONTACTO ===== */
+.contacto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.info-contacto {
+    background: #f4f4f4;
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid #004687;
+}
+
+.info-contacto h3 {
+    color: #004687;
+    margin-bottom: 1.5rem;
+}
+
+.info-contacto p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* ===== FORMULARIO ===== */
+.formulario-contacto {
+    background: #f4f4f4;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.form-grupo {
+    margin-bottom: 1.5rem;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #004687;
+    font-weight: bold;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: #FFC52F;
+    box-shadow: 0 0 5px rgba(255, 197, 47, 0.3);
+}
+
+.btn-enviar {
+    background-color: #004687;
+    color: white;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-enviar:hover {
+    background-color: #FFC52F;
+    color: #004687;
+}
+
+/* ===== MEDIA QUERIES - TABLET ===== */
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contacto-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .galeria-item img {
+        height: 200px;
+    }
+}
+
+/* ===== MEDIA QUERIES - SMARTPHONE ===== */
+@media (max-width: 480px) {
+    .galeria-grid {
+        gap: 1rem;
+    }
+
+    .galeria-item img {
+        height: 150px;
+    }
+
+    .historia {
+        padding: 1.5rem;
+        border-left-width: 3px;
+    }
+
+    .info-contacto,
+    .formulario-contacto {
+        padding: 1.5rem;
+    }
+
+    .contacto-container {
+        gap: 1rem;
+    }
+}
